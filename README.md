@@ -1,30 +1,41 @@
 # AI Data Cleaning Copilot Frontend
 
+
 Production-ready React + Vite frontend for AI Data Cleaning Copilot.
+
 
 ## API Configuration
 
+
 This app uses only Vite environment variables for backend routing.
+
 
 1. Copy `.env.example` to `.env.local`.
 2. Set:
+
 
 ```env
 VITE_API_URL=https://anant-ai-backend.hf.space/api
 ```
 
+
 The frontend reads this via `import.meta.env.VITE_API_URL`.
 
+
 ## Local Build
+
 
 ```bash
 npm install
 npm run build
 ```
 
+
 ## GitHub Upload (Frontend Only)
 
+
 Run these commands from this `frontend` folder so only frontend files are pushed:
+
 
 ```bash
 git init
@@ -35,15 +46,20 @@ git commit -m "Deploy-ready frontend"
 git push -u origin main
 ```
 
+
 If the remote already exists, use:
+
 
 ```bash
 git remote set-url origin https://github.com/anant-arya-03/nlp.git
 ```
 
+
 ## Vercel Deployment
 
+
 This project includes `vercel.json` and can be deployed directly from this folder.
+
 
 1. Import the GitHub repo in Vercel.
 2. Set Root Directory to `frontend` if your repo also contains backend code.
@@ -52,7 +68,19 @@ This project includes `vercel.json` and can be deployed directly from this folde
 	2. Value: `https://anant-ai-backend.hf.space/api`
 4. Deploy.
 
+
 ## Notes
+
 
 1. `.vercelignore` excludes common backend paths/files from deployment artifacts.
 2. API URLs are normalized to avoid malformed endings such as repeated `/api/api`.
+
+
+
+## Repository guide
+
+This interface contains data-cleaning workflows in `src/components/normal/` and code-mixed text analysis in `src/components/codemix/`. The mode switch is in `src/App.jsx`; API routing is in `src/config.js`.
+
+Commands: `npm run dev`, `npm run build`, `npm run lint`, and `npm run preview`.
+
+The related [nlp repository](https://github.com/anant-arya-03/nlp) shared the same source commit at the organization review. Confirm deployment ownership before retiring either copy. For this frontend-only repository, use the repository root as the Vercel root directory.
